@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameTrade Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#111827;
+    color:white;
+}
+
+header{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    margin-top:15px;
+    font-size:1.2rem;
+}
+
+nav{
+    background:#1f2937;
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.section{
+    padding:50px 0;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1f2937;
+    padding:20px;
+    border-radius:10px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+form{
+    background:#1f2937;
+    padding:25px;
+    border-radius:10px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:12px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.trade-list{
+    margin-top:30px;
+}
+
+.trade-item{
+    background:#1f2937;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#0f172a;
+    margin-top:50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 GameTrade Hub</h1>
+    <p>Tradeos y solicitudes de Boosting para jugadores</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#tradeos">Tradeos</a>
+    <a href="#boosting">Boosting</a>
+    <a href="#publicar">Publicar</a>
+</nav>
+
+<div class="container">
+
+<section class="section" id="inicio">
+    <h2>¿Qué puedes hacer aquí?</h2>
+    <br>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🔄 Tradeos</h3>
+            <p>Publica los objetos o monedas que deseas intercambiar.</p>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Boosting</h3>
+            <p>Solicita ayuda para subir de nivel o completar objetivos.</p>
+        </div>
+
+        <div class="card">
+            <h3>⭐ Reputación</h3>
+            <p>Califica a otros usuarios después de cada intercambio.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="publicar">
+
+<h2>Publicar Tradeo</h2>
+<br>
+
+<form id="tradeForm">
+
+<label>Nombre de Usuario</label>
+<input type="text" id="usuario" required>
+
+<label>Juego</label>
+<select id="juego">
+    <option>Minecraft</option>
+    <option>Roblox</option>
+    <option>Brawl Stars</option>
+    <option>Clash Royale</option>
+    <option>Otro</option>
+</select>
+
+<label>¿Qué ofreces?</label>
+<textarea id="ofrece" required></textarea>
+
+<label>¿Qué buscas?</label>
+<textarea id="busca" required></textarea>
+
+<button type="submit">Publicar Tradeo</button>
+
+</form>
+
+<div class="trade-list" id="listaTradeos">
+</div>
+
+</section>
+
+<section class="section" id="boosting">
+
+<h2>Solicitudes de Boosting</h2>
+<br>
+
+<div class="trade-item">
+    <strong>Jugador:</strong> Player123
+    <br>
+    <strong>Juego:</strong> Minecraft
+    <br>
+    <strong>Objetivo:</strong> Subir del nivel 20 al 30
+</div>
+
+<div class="trade-item">
+    <strong>Jugador:</strong> GamerPro
+    <br>
+    <strong>Juego:</strong> Roblox
+    <br>
+    <strong>Objetivo:</strong> Conseguir objeto raro
+</div>
+
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 GameTrade Hub</p>
+</footer>
+
+<script>
+
+const form = document.getElementById("tradeForm");
+const lista = document.getElementById("listaTradeos");
+
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const usuario = document.getElementById("usuario").value;
+    const juego = document.getElementById("juego").value;
+    const ofrece = document.getElementById("ofrece").value;
+    const busca = document.getElementById("busca").value;
+
+    const tradeo = document.createElement("div");
+
+    tradeo.classList.add("trade-item");
+
+    tradeo.innerHTML = `
+        <strong>Usuario:</strong> ${usuario}<br>
+        <strong>Juego:</strong> ${juego}<br>
+        <strong>Ofrece:</strong> ${ofrece}<br>
+        <strong>Busca:</strong> ${busca}
+    `;
+
+    lista.prepend(tradeo);
+
+    form.reset();
+
+});
+
+</script>
+
+</body>
+</html>
